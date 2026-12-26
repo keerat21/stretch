@@ -11,7 +11,7 @@ import pytest
 import ledger
 
 DB = os.environ.get(
-    "TEST_DATABASE_URL", "postgresql://stretch:stretch@localhost:5432/stretch_test"
+    "TEST_DATABASE_URL", "postgresql://stretch:stretch@127.0.0.1:5432/stretch_test"
 )
 NOW = datetime(2026, 12, 25, 10, 0, tzinfo=timezone.utc)
 SCHEMA = (Path(__file__).parent / "schema.sql").read_text()
@@ -38,7 +38,8 @@ def new_user(conn, name, days_of_coins=1):
 
 def new_video(conn, creator, views=100):
     return conn.execute(
-        "INSERT INTO videos (creator_id, title, organic_views) VALUES (%s, 't', %s) RETURNING id",
+        """INSERT INTO videos (creator_id, title, cloudinary_id, organic_views)
+           VALUES (%s, 't', gen_random_uuid(), %s) RETURNING id""",
         (creator, views),
     ).fetchone()[0]
 

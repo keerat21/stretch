@@ -4,13 +4,25 @@
 CREATE TABLE users (
     id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username   TEXT NOT NULL UNIQUE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    password_hash TEXT  -- NULL means nobody can log in to this account
 );
+
+-- One row per logged-in browser. Logging out deletes the row.
+CREATE TABLE sessions (
+    token_hash BYTEA PRIMARY KEY,
+    user_id    BIGINT NOT NULL REFERENCES users(id),
+    expires_at TIMESTAMPTZ NOT NULL
+);
+
+CREATE INDEX sessions_user ON sessions (user_id);
 
 CREATE TABLE videos (
     id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     creator_id    BIGINT NOT NULL REFERENCES users(id),
     title         TEXT NOT NULL,
+    -- The file's id on Cloudinary. UNIQUE: one upload cannot be posted twice.
+    cloudinary_id TEXT NOT NULL UNIQUE,
     -- Leave out views that came from stretches, or people could buy their own win.
     organic_views BIGINT NOT NULL DEFAULT 0 CHECK (organic_views >= 0),
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
