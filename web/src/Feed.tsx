@@ -7,8 +7,8 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "new", label: "New" },
 ];
 
-export function Feed() {
-  const [tab, setTab] = useState<Tab>("trending");
+export function Feed({ startTab = "trending" }: { startTab?: Tab }) {
+  const [tab, setTab] = useState<Tab>(startTab);
   const [videos, setVideos] = useState<FeedVideo[] | null>(null); // null = loading
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -33,7 +33,7 @@ export function Feed() {
   }, [tab, attempt]);
 
   return (
-    <main className="app">
+    <section className="feed">
       <nav className="tabs" aria-label="Feed">
         {TABS.map(({ id, label }) => (
           <button
@@ -73,6 +73,6 @@ export function Feed() {
           ))}
         </div>
       )}
-    </main>
+    </section>
   );
 }

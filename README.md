@@ -1,7 +1,7 @@
 # Stretch
 
 A short-video platform where people spend limited coins to decide what trends.
-Built so far: the database, the coin ledger, the web API and the feed page.
+Built so far: the database, the coin ledger, the web API, and a website with the feed, login and posting videos.
 
 ## Run the tests
 
@@ -58,7 +58,7 @@ Open http://127.0.0.1:5173. `npm test` runs the website's tests, and
 | `app.py` | The web API |
 | `auth.py` | Passwords and login sessions |
 | `uploads.py` | Signs video uploads to Cloudinary and checks its receipts |
-| `web/src/` | The React website: `Feed.tsx` is the page, `VideoCard.tsx` is one video |
+| `web/src/` | The React website: `App.tsx` knows who is logged in, `Feed.tsx` is the feed, `VideoCard.tsx` is one video |
 | `test_app.py` | Tests for the web API |
 | `test_ledger.py` | Tests, including 20 requests hitting one wallet at once |
 
